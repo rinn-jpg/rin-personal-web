@@ -1,7 +1,7 @@
 // ============================================================
 // 這個檔案做三件事：
 //   1. 把 works.js 的資料變成作品卡片
-//   2. 在首頁大圖周圍放上可以點的塗鴉
+//   2. 在首頁標題周圍放上可以點的塗鴉
 //   3. 捲動時，讓大笨鳥身後留下腳印
 // ============================================================
 
@@ -59,6 +59,12 @@ heroDoodles.innerHTML = works.map(work => `
   <a class="doodle doodle-${work.doodle}" href="#week-${work.week}" title="${work.title}">
     <img src="images/doodles/${work.doodle}.svg" alt="${work.title}">
   </a>`).join("");
+
+// 大笨鳥不在每週作品裡，另外加上去，點了會跳到 WING IT
+heroDoodles.innerHTML += `
+  <a class="doodle doodle-bird" href="#wing-it" title="WING IT">
+    <img src="images/doodles/bird.svg" alt="WING IT">
+  </a>`;
 
 
 // ---------- 3. 大笨鳥的腳印 ----------

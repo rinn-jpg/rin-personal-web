@@ -9,8 +9,7 @@
   --green: #4f7a62;    /* WING IT 的綠，和角色圖的底色相同 */
   --red: #f0251b;      /* WING IT 的紅 */
 
-  --title-font: "LXGW Marker Gothic", "Noto Sans TC", sans-serif;
-  --text-font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
 
   --road-width: 140px; /* 馬路寬度 */
 }
@@ -23,14 +22,14 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--text-font);
+  font-family: var(--font);
   line-height: 1.8;
 }
 
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 h1, h2, h3, p, dl, dd, ol, ul, figure { margin: 0; padding: 0; }
-h1, h2, h3 { font-family: var(--title-font); font-weight: 400; line-height: 1.3; }
+h1, h2, h3 { font-weight: 900; line-height: 1.3; }
 
 /* 用鍵盤 Tab 選到連結時的外框 */
 :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
@@ -55,22 +54,22 @@ h1, h2, h3 { font-family: var(--title-font); font-weight: 400; line-height: 1.3;
    ============================================================ */
 .hero {
   position: relative;
-  padding: 112px 0 96px;
+  height: max(680px, 92vh);
   background: var(--stone);
 }
 
 .hero-title {
   position: absolute;
-  z-index: 2;
-  top: 40px;
-  left: 9%;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%); /* 水平置中 */
   display: flex;
   flex-direction: row-reverse; /* 直排中文由右往左讀 */
-  gap: 16px;
-  font-size: clamp(44px, 5.4vw, 80px);
+  gap: 20px;
+  font-size: min(14vh, 10vw, 128px);
 }
 .hero-title span {
-  padding: 14px 8px;
+  padding: 16px 20px;
   background: #fff;
   writing-mode: vertical-rl;   /* 文字直排 */
   line-height: 1.1;
@@ -86,35 +85,24 @@ h1, h2, h3 { font-family: var(--title-font); font-weight: 400; line-height: 1.3;
 .nav a { font-weight: 700; text-decoration: none; }
 .nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 
-.hero-stage {
-  position: relative;
-  width: 74%;
-  margin: 0 auto;
-}
-.hero-photo {
-  width: 100%;
-  height: min(60vw, 600px);
-  border-radius: 72px;
-  object-fit: cover;
-}
-
-/* 塗鴉：每一個用 left / top 放在大圖邊緣 */
+/* 塗鴉：每一個用 left / top 放在標題周圍 */
 .doodle {
   position: absolute;
-  width: 9.5%;
+  width: clamp(96px, 11vw, 168px);
   transition: transform 0.2s;
 }
 .doodle:hover { transform: rotate(-8deg) scale(1.15); }
-.doodle-dice     { left: -7%;  top: 48%; }
-.doodle-umbrella { left: 33%;  top: -9%; }
-.doodle-homework { left: 55%;  top: -10%; }
-.doodle-fire     { left: 77%;  top: -8%; }
-.doodle-penguin  { left: 94%;  top: 14%; }
-.doodle-flower   { left: 95%;  top: 42%; }
-.doodle-cell     { left: 91%;  top: 72%; }
-.doodle-tree     { left: 63%;  top: 90%; }
-.doodle-cube     { left: 32%;  top: 92%; }
-.doodle-brush    { left: 0%;   top: 86%; }
+.doodle-umbrella { left: 21%; top: 8%; }
+.doodle-dice     { left: 5%;  top: 20%; }
+.doodle-fire     { left: 23%; top: 38%; }
+.doodle-brush    { left: 6%;  top: 58%; }
+.doodle-cube     { left: 25%; top: 72%; }
+.doodle-bird     { left: 50%; top: 73%; margin-left: clamp(-84px, -5.5vw, -48px); }
+.doodle-homework { left: 67%; top: 12%; }
+.doodle-penguin  { left: 84%; top: 24%; }
+.doodle-flower   { left: 68%; top: 42%; }
+.doodle-cell     { left: 85%; top: 56%; }
+.doodle-tree     { left: 66%; top: 73%; }
 
 
 /* ============================================================
@@ -138,8 +126,7 @@ h1, h2, h3 { font-family: var(--title-font); font-weight: 400; line-height: 1.3;
 
 .me { flex: 1; }
 .me p { margin-bottom: 12px; }
-.me .my-name { font-family: var(--title-font); font-size: 40px; line-height: 1.2; }
-.me .motto { font-family: var(--title-font); font-size: 22px; line-height: 1.5; }
+.me .my-name { font-weight: 900; font-size: 40px; line-height: 1.2; }
 
 .info { flex: 1; border-top: 1px solid #cfcfc6; }
 .info div { padding: 16px 0; border-bottom: 1px solid #cfcfc6; }
@@ -234,7 +221,7 @@ details p { margin-top: 8px; font-size: 15px; }
   height: 168px;
   background: url("../images/doodles/badge.svg") center / contain no-repeat;
   color: #fff;
-  font-family: var(--title-font);
+  font-weight: 900;
   font-size: 24px;
   line-height: 1.3;
   text-align: center;
@@ -318,17 +305,23 @@ details p { margin-top: 8px; font-size: 15px; }
 @media (max-width: 800px) {
   :root { --road-width: 56px; }
 
-  .hero { padding: 208px 0 72px; }
-  .hero-title { top: 24px; left: 20px; gap: 10px; }
-  .nav { top: 24px; right: 20px; flex-direction: column; gap: 8px; text-align: right; }
-  .hero-stage { width: 82%; }
-  .hero-photo { height: 88vw; border-radius: 40px; }
-  .doodle { width: 17%; }
-  /* 縮小畫面後重新排塗鴉，避免擠在一起 */
-  .doodle-umbrella { left: 30%; }
-  .doodle-homework { left: 53%; }
-  .doodle-fire     { left: 76%; }
-  .doodle-penguin, .doodle-flower, .doodle-cell { left: 90%; }
+  .hero { height: 680px; }
+  .hero-title { top: 170px; gap: 10px; font-size: 60px; }
+  .hero-title span { padding: 12px 10px; }
+  .nav { top: 24px; right: 0; width: 100%; justify-content: center; gap: 28px; }
+  .doodle { width: 78px; }
+  /* 手機畫面窄，塗鴉改排成標題外的一圈 */
+  .doodle-umbrella { left: 8%;  top: 13%; }
+  .doodle-homework { left: 40%; top: 10%; }
+  .doodle-penguin  { left: 73%; top: 14%; }
+  .doodle-dice     { left: 3%;  top: 30%; }
+  .doodle-flower   { left: 77%; top: 31%; }
+  .doodle-fire     { left: 3%;  top: 48%; }
+  .doodle-cell     { left: 77%; top: 48%; }
+  .doodle-brush    { left: 6%;  top: 67%; }
+  .doodle-tree     { left: 74%; top: 67%; }
+  .doodle-cube     { left: 23%; top: 82%; }
+  .doodle-bird     { left: 50%; top: 66%; margin-left: -39px; }
 
   .about { grid-template-columns: 1fr; gap: 48px; padding: 64px 20px; }
 
