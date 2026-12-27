@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <!-- 讓手機用正確的寬度顯示網頁 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>陳志玲的 Unity 作品集</title>
+  <meta name="description" content="陳志玲在科技藝術創作課程的 Unity 作品集">
+  <link rel="icon" href="images/doodles/bird.svg">
+
+  <!-- Google Fonts：標題用麥克筆字體，內文用思源黑體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+Marker+Gothic&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+
+  <!-- ========== 1. 首頁大圖 ========== -->
+  <header class="hero">
+    <!-- 直排的網站標題，每個 span 是一條白色紙片 -->
+    <h1 class="hero-title">
+      <span>Unity</span>
+      <span>作品集</span>
+    </h1>
+
+    <nav class="nav">
+      <a href="#about">關於我</a>
+      <a href="#works">每週作品</a>
+      <a href="#wing-it">WING IT</a>
+    </nav>
+
+    <div class="hero-stage">
+      <img class="hero-photo" src="images/hero.jpg" alt="WING IT 遊戲畫面：戴著禮帽的大笨鳥站在換衣間的鏡子前">
+      <!-- 首頁塗鴉由 js/main.js 產生，點了會跳到對應的作品 -->
+      <div id="hero-doodles"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== 2. 關於我 ========== -->
+    <section class="about" id="about">
+      <div class="about-block">
+        <h2 class="side-label">關於我</h2>
+        <div class="me">
+          <p class="my-name">陳志玲</p>
+          <p>公行二。白天讀公共行政，晚上跟 Unity 的紅字吵架。人生和程式一樣，跑得動就先不要亂碰。</p>
+          <p class="motto">就算 Bug 修不完，飯還是要好好吃。</p>
+          <a href="mailto:114206016@g.nccu.edu.tw">114206016@g.nccu.edu.tw</a>
+        </div>
+      </div>
+      <div class="about-block">
+        <h2 class="side-label">關於作品</h2>
+        <dl class="info">
+          <div><dt>課程</dt><dd>科技藝術創作</dd></div>
+          <div><dt>使用工具</dt><dd>Unity</dd></div>
+          <!-- 數量由 js/main.js 自動計算 -->
+          <div><dt>作品數量</dt><dd><span id="work-count"></span> 件</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ========== 3. 每週作品（一條街） ========== -->
+    <section class="street" id="works">
+      <h2 class="street-title">每週作品</h2>
+      <p class="street-start">從 week 2 出發</p>
+
+      <div class="street-body">
+        <!-- 中間的馬路：腳印會跟著大笨鳥往下延伸 -->
+        <div class="road" aria-hidden="true">
+          <div class="tracks" id="tracks"></div>
+          <img class="walker" id="walker" src="images/doodles/bird.svg" alt="">
+        </div>
+        <!-- 作品卡片由 js/main.js 依照 js/works.js 的資料產生 -->
+        <div class="cards" id="cards"></div>
+      </div>
+
+      <a class="badge" href="#wing-it">下一站<br>WING IT</a>
+    </section>
+
+    <!-- ========== 4. 期末作品 WING IT ========== -->
+    <section class="final" id="wing-it">
+      <div class="final-head">
+        <div>
+          <p class="week">week 8 提案，week 16 完成</p>
+          <h2 class="final-title">WING IT</h2>
+          <p class="final-type">第三人稱 3D 劇情解謎</p>
+        </div>
+        <div class="final-story">
+          <p>一隻大笨鳥在醫院病房醒來，不知道自己為什麼在這裡，只記得一道刺眼的閃光，然後眼前一片黑。牠溜出病房，發現大廳停電了，路人也說電力園區出了事。</p>
+          <p>昨天到底發生了什麼？跟著大笨鳥一路走到電力園區，找出真相，並且把電修回來！</p>
+          <a class="play play-big" href="https://play.unity.com/en/games/eab95561-e23b-459f-bb72-dd74c4d10b88/wing-it" target="_blank" rel="noopener">開始玩 WING IT</a>
+        </div>
+      </div>
+
+      <figure class="cast">
+        <img src="images/characters.jpg" alt="五個手繪角色：大笨鳥、路人、維修技術員、警衛、主管">
+        <figcaption>五個角色都有手繪立繪：大笨鳥、路人、維修技術員、警衛、主管</figcaption>
+      </figure>
+
+      <h3>從病房一路走到電力園區</h3>
+      <ol class="scenes">
+        <li><img src="images/scene-1.jpg" alt="病房場景"><b>病房</b>解開機關，牆會溶解</li>
+        <li><img src="images/scene-2.jpg" alt="走廊場景"><b>走廊</b>沿路調查物件</li>
+        <li><img src="images/scene-3.jpg" alt="停電的大廳場景"><b>大廳</b>停電，一片漆黑</li>
+        <li><img src="images/scene-4.jpg" alt="路口場景"><b>路口</b>路人說出停電的事</li>
+        <li><img src="images/scene-5.jpg" alt="園區外圍場景"><b>園區外圍</b>技術員守在這裡</li>
+        <li><img src="images/scene-6.jpg" alt="電力園區場景"><b>電力園區</b>找密碼，修電路</li>
+      </ol>
+
+      <!-- week 8 的期末提案版 -->
+      <div class="proposal">
+        <img src="images/week08.jpg" alt="提案版畫面：角色站在密室裡，遠處有一顆紅色按鈕">
+        <div>
+          <p class="week">week 8</p>
+          <h3>最早的提案版</h3>
+          <p>被關到一個奇怪房間，裡面有一顆發光的紅色按鈕，旁邊貼滿「請勿觸摸」的標示。按，還是不按，that is the question?</p>
+          <p>遊玩指引：WASD 控制方向、空白鍵跳躍。</p>
+          <a class="play" href="https://play.unity.com/en/games/7a96f893-ea49-43f7-8079-e4422591d38c/wing-it" target="_blank" rel="noopener">玩提案版</a>
+        </div>
+      </div>
+
+      <div class="final-notes">
+        <div class="note">
+          <h3>操作方式</h3>
+          <dl class="keys">
+            <div><dt>WASD／方向鍵</dt><dd>移動</dd></div>
+            <div><dt>滑鼠</dt><dd>轉動視角</dd></div>
+            <div><dt>左 Shift</dt><dd>跑步</dd></div>
+            <div><dt>空白鍵</dt><dd>跳躍</dd></div>
+            <div><dt>E</dt><dd>互動（對話、調查、使用物品）</dd></div>
+            <div><dt>E／空白鍵／滑鼠左鍵</dt><dd>下一句對話</dd></div>
+            <div><dt>Esc</dt><dd>暫停</dd></div>
+          </dl>
+        </div>
+        <div class="note">
+          <h3>使用到的 Unity 功能</h3>
+          <dl class="keys">
+            <div><dt>URP 自訂 Shader</dt><dd>兩階光影、fBm 雜訊、溶解效果</dd></div>
+            <div><dt>Render Texture</dt><dd>換衣間的即時鏡子</dd></div>
+            <div><dt>Character Controller</dt><dd>角色移動，鏡頭平滑跟隨</dd></div>
+            <div><dt>程式動畫</dt><dd>用 sin 波計算走路動作</dd></div>
+          </dl>
+        </div>
+        <div class="note">
+          <h3>小提示</h3>
+          <ul>
+            <li>看到「Press E」就按按看，很多東西都可以調查。</li>
+            <li>電路每次都是隨機排列，卡住超過 60 秒會出現 Hint 按鈕。</li>
+            <li>園區裡有維修人員的便當……可以偷吃……吧</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="credits">
+        音樂：Kevin MacLeod（incompetech.com）〈Fluffing a Duck〉〈Investigations〉〈Sneaky Snitch〉〈Carefree〉〈Wallpaper〉，
+        以 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 授權。短音效：Kenney（CC0）。
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>陳志玲的 Unity 作品集</p>
+    <a href="#top">回到最上面</a>
+  </footer>
+
+  <!-- 先載入作品資料，再載入使用資料的程式，順序不能對調 -->
+  <script src="js/works.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
