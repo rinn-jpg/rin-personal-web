@@ -1,7 +1,7 @@
 // ============================================================
 // 這個檔案做三件事：
 //   1. 把 works.js 的資料變成作品卡片
-//   2. 在首頁標題周圍放上可以點的塗鴉
+//   2. 隨機排列簡筆畫，點了會跳到對應的作品
 //   3. 捲動時，讓大笨鳥身後留下腳印
 // ============================================================
 
@@ -51,20 +51,31 @@ cards.innerHTML = works.map(createCard).join("");
 document.getElementById("work-count").textContent = works.length + 1;
 
 
-// ---------- 2. 首頁塗鴉 ----------
+// ---------- 2. 隨機排列的簡筆畫 ----------
 
-// 每個塗鴉都是一個連結，位置在 CSS 的 .doodle 設定
-const heroDoodles = document.getElementById("hero-doodles");
-heroDoodles.innerHTML = works.map(work => `
-  <a class="doodle doodle-${work.doodle}" href="#week-${work.week}" title="${work.title}">
-    <img src="images/doodles/${work.doodle}.svg" alt="${work.title}">
-  </a>`).join("");
+// 每週作品的塗鴉，再加上代表 WING IT 的大笨鳥
+const doodleList = works.map(work => ({
+  file: work.doodle, title: work.title, link: `#week-${work.week}`
+}));
+doodleList.push({ file: "bird", title: "WING IT", link: "#wing-it" });
 
-// 大笨鳥不在每週作品裡，另外加上去，點了會跳到 WING IT
-heroDoodles.innerHTML += `
-  <a class="doodle doodle-bird" href="#wing-it" title="WING IT">
-    <img src="images/doodles/bird.svg" alt="WING IT">
-  </a>`;
+// 洗牌：從最後一個開始，每個都和前面隨機一個交換位置
+for (let i = doodleList.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [doodleList[i], doodleList[j]] = [doodleList[j], doodleList[i]];
+}
+
+// 每個塗鴉有自己的格子，只在格子裡面隨機移動，所以不會重疊，也不會超出畫面
+// 圖寬是格子的 64%，剩下 36% 就是可以左右移動的空間
+document.getElementById("doodles").innerHTML = doodleList.map(doodle => {
+  const x = Math.random() * 36;
+  const y = Math.random() * 30;
+  return `
+    <a class="doodle" href="${doodle.link}" title="${doodle.title}">
+      <img src="images/doodles/${doodle.file}.svg" alt="${doodle.title}"
+           style="margin-left:${x}%; margin-top:${y}%">
+    </a>`;
+}).join("");
 
 
 // ---------- 3. 大笨鳥的腳印 ----------

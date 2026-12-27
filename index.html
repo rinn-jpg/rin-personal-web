@@ -13,7 +13,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
 
-  <link rel="stylesheet" href="css/style.css">
+  <!-- 瀏覽器會暫存舊檔案，改了 CSS 或 JS 之後把 ?v= 的數字加 1，大家才會馬上看到新版 -->
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body id="top">
 
@@ -31,8 +32,6 @@
       <a href="#wing-it">WING IT</a>
     </nav>
 
-    <!-- 首頁塗鴉由 js/main.js 產生，點了會跳到對應的作品 -->
-    <div id="hero-doodles"></div>
   </header>
 
   <main>
@@ -57,6 +56,9 @@
       </div>
     </section>
 
+    <!-- 簡筆畫的空間：由 js/main.js 隨機排列，點了會跳到對應的作品 -->
+    <div class="doodles" id="doodles"></div>
+
     <!-- ========== 3. 每週作品（一條街） ========== -->
     <section class="street" id="works">
       <h2 class="street-title">每週作品</h2>
@@ -72,7 +74,7 @@
         <div class="cards" id="cards"></div>
       </div>
 
-      <a class="badge" href="#wing-it">下一站<br>WING IT</a>
+      <a class="next-stop" href="#wing-it">下一站<br>WING IT</a>
     </section>
 
     <!-- ========== 4. 期末作品 WING IT ========== -->
@@ -131,15 +133,6 @@
           </dl>
         </div>
         <div class="note">
-          <h3>使用到的 Unity 功能</h3>
-          <dl class="keys">
-            <div><dt>URP 自訂 Shader</dt><dd>兩階光影、fBm 雜訊、溶解效果</dd></div>
-            <div><dt>Render Texture</dt><dd>換衣間的即時鏡子</dd></div>
-            <div><dt>Character Controller</dt><dd>角色移動，鏡頭平滑跟隨</dd></div>
-            <div><dt>程式動畫</dt><dd>用 sin 波計算走路動作</dd></div>
-          </dl>
-        </div>
-        <div class="note">
           <h3>小提示</h3>
           <ul>
             <li>看到「Press E」就按按看，很多東西都可以調查。</li>
@@ -162,7 +155,7 @@
   </footer>
 
   <!-- 先載入作品資料，再載入使用資料的程式，順序不能對調 -->
-  <script src="js/works.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/works.js?v=3"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>
